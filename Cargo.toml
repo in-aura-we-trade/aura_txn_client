@@ -1,0 +1,15 @@
+[package]
+name = "aura_txn_client"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+inventory = { version = "0.3", optional = true }
+proto_rs = { version = "0.11", features = ["stable"], optional = true }
+solana-address = { version = "2", features = ["decode"] }
+tonic = { version = "0.14" }
+
+[features]
+default = ["client"]
+build-schemas = ["dep:inventory", "dep:proto_rs", "proto_rs/build-schemas"]
+client = ["dep:proto_rs"]
