@@ -2,15 +2,17 @@ use core::fmt;
 
 use solana_address::{Address, address};
 
+/// Canonical Aura tip accounts shared with the Aura API client.
+pub use aura_api_client::consts::AURA_FEE_PUBKEYS;
+
 pub const AURA_MIN_TIP: u64 = 1_000_000; // 0.001 SOL
-pub const AURA_REVERT_MIN_TIP: u64 = 100_000_000; // 0.1 SOL
+pub const AURA_REVERT_MIN_TIP: u64 = 1_000_000; // 0.001 SOL
+pub const AURA_REVERT_ONLY_MIN_TIP: u64 = 100_000_000; // 0.1 SOL
 pub const AURA_MIN_PFEE: u64 = 10_000;
 
 pub const API_KEY_BYTES: usize = 32;
 pub const MAX_TRANSACTION_BYTES: usize = 1_232;
 pub const MAX_PACKET_BYTES: usize = API_KEY_BYTES + MAX_TRANSACTION_BYTES;
-
-pub const AURA_FEE_ADDRESS: Address = address!("AURAfdCVLzjnaeDGELTSXNyQwugaTm7QkxirQqq1MPZ6");
 
 /// A validated Aura transaction-submission UDP datagram.
 ///

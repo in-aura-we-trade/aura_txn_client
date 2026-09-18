@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+aura_api_client = { git = "https://github.com/in-aura-we-trade/aura_api_client", default-features = false }
 solana-address = { version = "2", features = ["decode"] }
 solana-transaction = { version = "4", features = ["wincode"], optional = true }
 wincode = { version = "0.6", optional = true }
