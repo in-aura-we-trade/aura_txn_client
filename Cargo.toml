@@ -4,11 +4,17 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-aura_api_client = { git = "https://github.com/in-aura-we-trade/aura_api_client", default-features = false }
+aura_api_client = { path = "../aura_common", default-features = false }
 solana-address = { version = "2", features = ["decode"] }
-solana-transaction = { version = "4", features = ["wincode"], optional = true }
+solana-transaction = { version = "5", features = ["wincode"], optional = true }
 wincode = { version = "0.6", optional = true }
 
 [features]
 default = ["client"]
 client = ["dep:wincode", "dep:solana-transaction"]
+
+[patch.crates-io]
+tonic = { git = "https://github.com/4r33x/proto-rs", rev = "ba7c8451e950a5b8f5cbac70b50b5294abd95863" }
+
+[patch."https://github.com/4r33x/proto-rs"]
+prosto_derive = { path = "../../proto-rs/crates/prosto_derive" }
